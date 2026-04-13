@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GreenCart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #4CAF50, #81C784);
+            color: white;
+            height: 100vh;
+        }
+
+        .center-box {
+            margin-top: 10%;
+            text-align: center;
+        }
+
+        .btn-custom {
+            width: 170px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container center-box">
+
+    <h1 class="display-4">🌱 GreenCart Reward System</h1>
+    <p class="lead">Earn points. Save the environment. Redeem rewards.</p>
+
+    <hr>
+
+    {% if user.is_authenticated %}
+
+        <h4>Welcome, {{ user.username }}!</h4>
+
+        <a href="/dashboard/" class="btn btn-light btn-custom">👤 Dashboard</a>
+        <a href="/logout/" class="btn btn-danger btn-custom">Logout</a>
+
+    {% else %}
+
+        <a href="/login/" class="btn btn-light btn-custom">👤 Customer Login</a>
+        <a href="/admin/login/" class="btn btn-dark btn-custom">👑 Admin Login</a>
+        <a href="/register/" class="btn btn-primary btn-custom">📝 Register</a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
